@@ -1,4 +1,10 @@
 /**
+ * Archivo que maneja la lógica de la página principal
+ * 
+ * @author Sebastián Gallegos Frías
+ */
+
+/**
  * Función asíncrona para obtener libros de Open Library por autor,
  * retorna las 10 primeras coincidencias.
  * 
@@ -81,5 +87,23 @@ btnBuscar.addEventListener("click", (e) => {
         card.appendChild(cardBody);
         cards.appendChild(card);
       });
+    })
+    .catch((error) => {
+      console.error("Error al obtener libros:", error);
+      mostrarError("No se encontraron libros para ese autor.");
     });
 });
+
+/**
+ * Función para mostrar un mensaje de error en la página
+ * 
+ * @param {string} mensaje Mensaje de error a mostrar
+ */
+function mostrarError(mensaje) {
+  const errorDiv = document.getElementById('error-msg');
+  // mostrar error con settimeout para que sea eliminado después de 3 segundos
+  errorDiv.textContent = mensaje;
+  setTimeout(() => {
+    errorDiv.textContent = '';
+  }, 3000);
+};
